@@ -2,7 +2,7 @@ const http = require('http');
 
 const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('Hello from CI/CD! Container: ' + require('os').hostname() + '\n');
+    res.end('Hello from CI/CD! updated by Rasul Container: ' + require('os').hostname() + '\n');
 });
 
 server.listen(3000, () => {
