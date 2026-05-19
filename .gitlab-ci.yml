@@ -1,0 +1,21 @@
+stages:
+  - build
+  - deploy
+
+variables: 
+  IMAGE_NAME: node-hello
+
+build: 
+  stage: build
+  tags:
+    - sandbox
+  script:
+    - docker build -t $IMAGE_NAME:$CI_COMMIT_SHORT_SHA - t $IMAGE_NAME:latest .
+
+deploy:
+  stage: deploy
+  tags: 
+    - sandbox
+  script:
+    - docker rm -f node-hello-app || true
+    - docker run -d --name node-hello-app -p 3000:3000 $IMAGE_NAME:latest
