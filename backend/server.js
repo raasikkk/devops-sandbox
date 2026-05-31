@@ -17,7 +17,7 @@ async function initDb() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS visits (
       id SERIAL PRIMARY KEY,
-      visited_at TIMESTAMPZ DEFAULT now()
+      visited_at TIMESTAMPTZ DEFAULT now()
     );
   `);
   console.log("DB initialized");
