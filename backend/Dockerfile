@@ -1,9 +1,11 @@
 from node:20-alpine
 
+RUN npm install -g pnpm
+
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --omit-dev
+RUN pnpm install --prod
 
 COPY . .
 
