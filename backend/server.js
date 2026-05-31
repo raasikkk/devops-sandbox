@@ -41,12 +41,12 @@ app.get("/api/visits", async (req, res) => {
 const PORT = process.env.PORT || 4000;
 
 async function start() {
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 30; i++) {
     try {
       await initDb();
       break;
     } catch (err) {
-      console.log("Failed to initialize DB, retrying...");
+      console.log("Failed to initialize DB, retrying...", err.message);
       await new Promise((r) => setTimeout(r, 2000));
     }
   }
